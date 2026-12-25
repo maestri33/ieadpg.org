@@ -114,7 +114,7 @@ Ressalva sobre o PR nº 5: o Worker lê o arquivo inteiro na memória a cada ped
 - Reprodução de vídeo em iPhone/Safari e em Android de entrada.
 - Navegação com leitor de tela (NVDA, VoiceOver, TalkBack). A nota automática é 100, mas com o PR nº 5 as seções fora da tela ficam inacessíveis ao leitor até serem roladas.
 - Situação de indexação no Google Search Console e perfil no Google Maps.
-- Qual das duas páginas do Facebook é a oficial.
+- Se o link do Facebook nos dados estruturados está correto. O ID dele difere do ID da página encontrada na busca; a página do link não foi aberta.
 - Estado do PR nº 5 na interface do GitHub (aberto, em revisão ou fechado). Pelo git, ele não foi incorporado à `main`.
 - Os repositórios `maestri33/new-amalia.ieadpg.org`, `maestri33/ieadpg.amalia` e `maestri33/amalia.ieadpg.org`, onde pode estar o código-fonte.
 - Política de privacidade e adequação à LGPD do script de estatísticas.
