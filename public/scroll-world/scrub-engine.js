@@ -65,6 +65,11 @@
 
 function mountScrollWorld(container, config) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Data saver: when the browser reports a data-saving preference, no clips are
+  // downloaded. The stills stay up and cross-dissolve as you scroll, exactly like the
+  // reduced-motion path does for media (the copy and nav behave as usual).
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const saveData = !!(conn && conn.saveData) || window.matchMedia('(prefers-reduced-data: reduce)').matches;
   // Phone detection. `coarse` is captured once (input type doesn't change mid-session);
   // the ≤860px query is read live via isMobile() so a desktop resize/DevTools toggle
   // switches sources and seek behaviour without a reload.
@@ -162,11 +167,11 @@ function mountScrollWorld(container, config) {
 
     const dot = el('button', 'sw-route__dot'); dot.style.setProperty('--sw-accent', s.accent || '');
     dot.innerHTML = `<span class="sw-route__label">${esc(s.label || '')}</span><i></i>`;
-    dot.addEventListener('click', () => jumpTo(i)); route.appendChild(dot); dots.push(dot);
+    dot.addEventListener('click', () => pick(i)); route.appendChild(dot); dots.push(dot);
 
     if (config.nav !== false) {
       const b = el('button', 'sw-nav__item'); b.textContent = s.label || '';
-      b.addEventListener('click', () => jumpTo(i)); nav.appendChild(b);
+      b.addEventListener('click', () => pick(i)); nav.appendChild(b);
     }
   });
 
@@ -191,15 +196,31 @@ function mountScrollWorld(container, config) {
     read();
   }
 
-  function jumpTo(i) {
+  function jumpTo(i, instant) {
     const seg = SECTIONS[i]._seg;
-    window.scrollTo({ top: seg.start + (seg.end - seg.start) * 0.5, behavior: reduce ? 'auto' : 'smooth' });
+    window.scrollTo({ top: seg.start + (seg.end - seg.start) * 0.5, behavior: (reduce || instant) ? 'auto' : 'smooth' });
+  }
+
+  // Deep links: /#cultos opens on that scene, and picking a scene from the nav or the
+  // route puts its id in the address bar so the link can be copied and shared.
+  // replaceState keeps the back button free of one entry per scene.
+  function indexFromHash() {
+    let h = '';
+    try { h = decodeURIComponent(window.location.hash.slice(1)); } catch (e) {}
+    return h ? SECTIONS.findIndex(s => s.id === h) : -1;
+  }
+  function pick(i) {
+    const id = SECTIONS[i].id;
+    if (id && window.history && window.history.replaceState) {
+      try { window.history.replaceState(null, '', '#' + id); } catch (e) {}
+    }
+    jumpTo(i);
   }
 
   function loadClip(s) {
     // Under prefers-reduced-motion we never load the clips at all — the stills stay up
     // and simply cross-dissolve as you scroll. No scrubbed video motion, no decode cost.
-    if (reduce || s.loading || s.hasClip || !s.clip) return;
+    if (reduce || saveData || s.loading || s.hasClip || !s.clip) return;
     s.loading = true;
     // Serve the lighter mobile encode on phones when one was provided. Using
     // the URL directly lets the browser/CDN use HTTP Range requests instead of
@@ -347,6 +368,10 @@ function mountScrollWorld(container, config) {
   window.addEventListener('orientationchange', layout);
   window.addEventListener('load', layout);
   layout();
+  // Open on the scene named in the address (the first scene is already the top).
+  const fromHash = indexFromHash();
+  if (fromHash > 0) jumpTo(fromHash, true);
+  window.addEventListener('hashchange', () => { const i = indexFromHash(); if (i >= 0) jumpTo(i); });
   if (!reduce) requestAnimationFrame(raf);
 
   // ---- helpers ----
