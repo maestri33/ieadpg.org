@@ -1,5 +1,12 @@
 # Arquitetura, Diagnóstico e Plano Diretor: ieadpg.org
 
+> **Aviso de 24/12/2026.** Este documento é de 18/11/2026 e não foi atualizado desde então. Pontos que já não correspondem ao que foi observado na auditoria de 24/12/2026 (ver [`docs/audit/initial-audit.md`](docs/audit/initial-audit.md)):
+>
+> - A seção 1.1 descreve um redirecionamento de `ieadpg.org` para `amalia.ieadpg.org`. Hoje `ieadpg.org` responde diretamente, e `www.` e `amalia.` terminam nele.
+> - A duplicação de cabeçalhos da seção 1.2 se reproduz em execução local apenas com o `public/_headers`, sem nenhuma regra da Cloudflare.
+> - A seção 3 lista ministérios, uma chave PIX e outros conteúdos como previstos. **Nenhum deles foi confirmado pela liderança**; não devem ser publicados com base neste documento.
+> - O roteiro da seção 5 não reflete o estado atual. Ver [`docs/roadmap.md`](docs/roadmap.md).
+
 **Documento Oficial de Engenharia & Governança**  
 **Data:** 18 de Novembro de 2026  
 **Autor:** Orquestrador (Tech Lead & DevOps Lead)  

@@ -116,9 +116,17 @@ Ressalva sobre o PR nº 5: o Worker lê o arquivo inteiro na memória a cada ped
 - Situação de indexação no Google Search Console e perfil no Google Maps.
 - Se o link do Facebook nos dados estruturados está correto. O ID dele difere do ID da página encontrada na busca; a página do link não foi aberta.
 - Estado do PR nº 5 na interface do GitHub (aberto, em revisão ou fechado). Pelo git, ele não foi incorporado à `main`.
-- Os repositórios `maestri33/new-amalia.ieadpg.org`, `maestri33/ieadpg.amalia` e `maestri33/amalia.ieadpg.org`, onde pode estar o código-fonte.
+- Onde está o código-fonte que gera o site (ver seção 10).
 - Política de privacidade e adequação à LGPD do script de estatísticas.
 
-## 9. Fora deste ciclo
+## 9. Fora do ciclo 1
 
 Benchmark com a Elevation Church, estratégia de conteúdo, design system e as propostas ministeriais baseadas no guia do Pr. Pedro Medina ficam para os próximos ciclos. O guia foi lido (83 páginas) e será tratado como referência do autor, não como norma da IEADPG.
+
+## 10. Complemento do ciclo 2 — busca pelo código-fonte (24/12/2026)
+
+- Os repositórios `maestri33/new-amalia.ieadpg.org`, `maestri33/ieadpg.amalia` e `maestri33/amalia.ieadpg.org` foram clonados e lidos. **Cada um contém apenas um `README.md` padrão do Google AI Studio**, com um único commit ("Initial commit"). Nenhum tem código do site.
+- No computador do responsável, uma consulta só de nomes de pastas (sem abrir arquivos) em `Shared`, `projects`, `dev` e na pasta onde ficam os outros sites dele não mostrou nenhuma pasta com nome ligado à IEADPG. Não foi feita busca no restante do disco.
+- A mensagem do commit `c82a572` do repositório original ("restore original production site with scroll-world experience and workers assets") indica que os arquivos foram recuperados do site que estava no ar, não gerados a partir de um projeto.
+
+**Conclusão:** o código-fonte não foi localizado. Enquanto ele não aparecer, `public/` é a única fonte do site. Dos três arquivos que o compõem, `scroll-world/scrub-engine.js` é legível e comentado, o arquivo de configuração em `_astro/` é curto e contém os textos das sete cenas, e a folha de estilo em `_astro/` é saída compactada do Tailwind, difícil de manter à mão. As mudanças do ciclo 2 foram feitas apenas no motor legível.

@@ -54,3 +54,61 @@ O CLS local no celular passou de 0,0006 para 0,007. O Lighthouse atribui o deslo
 ## Como reverter
 
 Cada mudança está isolada em poucos arquivos. Basta não incorporar a branch, ou reverter o commit correspondente.
+
+---
+
+# Relatório de validação — ciclo 2
+
+- **Data:** 24/12/2026
+- **Branch:** `auditoria/ciclo-2-links-e-dados`, criada a partir de `auditoria/fase-a-diagnostico`
+- **Ambiente:** o mesmo do ciclo 1
+
+Nada foi publicado. A `main` não foi alterada.
+
+## Implementado
+
+| ID | Arquivo | Mudança |
+| :--- | :--- | :--- |
+| B-02 | `public/scroll-world/scrub-engine.js` | O endereço com o nome da cena abre nela (`#cultos`, `#visite`, `#sonho`, `#dna`, `#missao`, `#revelacao`). Tocar no menu ou nos pontos grava o nome da cena no endereço, sem criar entradas no histórico. Mudar o endereço à mão também rola até a cena |
+| B-04 (parte) | `public/scroll-world/scrub-engine.js` | Quando o navegador informa preferência por economia de dados, nenhum vídeo é baixado: as imagens ficam no lugar, como já acontecia com "reduzir movimento" |
+| C-02 (parte) | `ARCHITECTURE.md` | Aviso datado no topo, apontando o que está desatualizado e o que não tem confirmação |
+
+Os nomes das cenas já existiam na configuração do site; nenhum texto foi criado ou alterado.
+
+## Validado
+
+Roteiro automatizado em Chrome 159, celular (390×844) e desktop (1.440×900), executado antes e depois, e repetido no estado final.
+
+| Verificação | Antes | Depois |
+| :--- | :--- | :--- |
+| Abrir `/#cultos` | Ficava no topo | Abre em "A semana tem ritmo", texto totalmente visível, nos dois perfis |
+| Abrir `/#visite` | Ficava no topo | Abre em "Venha sonhar com a gente", botões visíveis |
+| Abrir `/#dna` | Ficava no topo | Abre em "Seis verdades nos unem" |
+| Abrir `/`, `/#voo` e `/#nao-existe` | Topo | Topo, sem erro |
+| Clique em "Cultos" no menu (desktop) | Endereço sem alteração | Endereço vira `#cultos`; histórico continua com o mesmo tamanho |
+| Toque no ponto "Visite" (celular) | Endereço sem alteração | Endereço vira `#visite`; botões de WhatsApp e mapa visíveis |
+| Mudar o endereço para `#dna` com a página aberta | Nada acontecia | Rola até a cena DNA |
+| Teclado ao abrir em `#visite` | Botões da cena fora da ordem do Tab | Depois do menu, o Tab chega a "Conversar no WhatsApp" e "Como chegar" |
+| Economia de dados ativa | 5 pedidos de vídeo após rolar até o meio | 0 pedidos de vídeo; imagem da cena visível carregada |
+| "Reduzir movimento" ativo | 0 vídeos | 0 vídeos (sem mudança) |
+| Uso normal | 2 vídeos na abertura | 2 vídeos na abertura (sem mudança) |
+| Erros de página ou de console | Nenhum | Nenhum |
+| Página inicial, vídeo com `Range`, `wrangler deploy --dry-run` | — | 200, 206 com 1.024 bytes, concluído |
+| Lighthouse celular, página inicial (2 execuções) | 100 / 100 / 98 no ciclo 1 | 98 / 100; LCP 1,7–2,4 s; CLS 0,007; Acessibilidade 100; SEO 100 |
+| Lighthouse desktop, página inicial (1 execução) | 100 | 98; LCP 1,1 s. O fork original também marcou 98 com LCP 1,1 s; a diferença está dentro da variação entre execuções |
+
+## Limite medido
+
+Abrir direto em `/#cultos` no celular é mais pesado que abrir a página inicial: Performance 92, LCP simulado de 3,3 s (acima da meta de 2,5 s) e 9,3 MB transferidos, porque os três vídeos em volta dessa cena são maiores que os dois primeiros. O texto com dia, horário e endereço aparece assim que o script monta a cena.
+
+Uma tentativa de dar prioridade à imagem da cena de abertura não melhorou o número (Performance 88–89, LCP 3,7 s em três execuções) e foi desfeita. O elemento medido é o parágrafo de texto, não a imagem.
+
+## Não validado neste ciclo
+
+- A economia de dados depende de o navegador informar essa preferência (`navigator.connection.saveData` ou `prefers-reduced-data`). O teste simulou o sinal; não foi conferido em quais aparelhos e navegadores reais ele chega.
+- Rolagem suave até a cena em aparelhos reais.
+- Comportamento em produção: nada foi publicado.
+
+## Como reverter
+
+As duas mudanças de comportamento estão em um único arquivo e em um único commit.

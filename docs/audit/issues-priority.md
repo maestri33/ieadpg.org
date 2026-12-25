@@ -26,10 +26,10 @@ Não há nota geral do site neste ciclo: a rubrica de avaliação ainda não foi
 
 | ID | Problema | Evidência | Esforço | Risco | Nível | Critério de aceitação | Situação |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| B-01 | Repositório só tem o site compilado; correções são feitas à mão em arquivos gerados | Arquivos em `public/_astro/` com nome de build; nenhum `.astro` na `main` | G | Médio | Amarelo (arquitetura) | Código-fonte localizado ou reconstruído, com build reproduzível | A investigar (outros 3 repositórios) |
-| B-02 | Sem endereços diretos por seção | Menu feito de botões com rolagem por JavaScript | M | Médio | Verde | `ieadpg.org/#cultos` abre na cena dos cultos | Proposto |
+| B-01 | Repositório só tem o site compilado; correções são feitas à mão em arquivos gerados | Arquivos em `public/_astro/` com nome de build; nenhum `.astro` na `main`; os outros 3 repositórios só têm um README | G | Médio | Amarelo (arquitetura) | Código-fonte localizado ou reconstruído, com build reproduzível | **Não localizado** (ciclo 2). Depende de o responsável indicar onde está, ou de decisão sobre reconstruir |
+| B-02 | Sem endereços diretos por seção | Menu feito de botões com rolagem por JavaScript | M | Médio | Verde | `ieadpg.org/#cultos` abre na cena dos cultos | **Corrigido na branch do ciclo 2** |
 | B-03 | Redes sociais e contato permanente não aparecem na página | Links da página: WhatsApp e mapa | P | Baixo | Amarelo (depende de A-04) | Links confirmados e visíveis | Aguarda A-04 |
-| B-04 | Consumo de dados alto: 3,3 MB de vídeo na abertura e 16,2 MB no percurso completo no celular | Lighthouse e tamanho dos arquivos | M | Médio | Verde | Com economia de dados ativa, só imagens; segundo vídeo carregado sob demanda | Proposto |
+| B-04 | Consumo de dados alto: 3,3 MB de vídeo na abertura e 16,2 MB no percurso completo no celular; abrir direto em `#cultos` baixa 9,3 MB | Lighthouse e tamanho dos arquivos | M | Médio | Verde | Com economia de dados ativa, só imagens; vídeos vizinhos carregados sob demanda | **Parcial na branch do ciclo 2** (economia de dados). Carregamento sob demanda dos vizinhos segue proposto: precisa de teste em aparelho real |
 | B-05 | Worker lê o vídeo inteiro na memória a cada pedido `Range` | `src/worker.js` | M | Médio | Amarelo (infraestrutura) | Uso de CPU e memória medido em produção; R2 avaliado | Acompanhar após deploy |
 | B-06 | Cabeçalhos de segurança repetidos na página inicial | `curl -I` local mostrava cada um duas vezes; causa no próprio `_headers` | P | Baixo | Verde | Cada cabeçalho uma única vez | **Corrigido na branch** |
 | B-07 | Faltam `Strict-Transport-Security`, `Content-Security-Policy` e `Permissions-Policy` no `_headers` | Leitura do arquivo; produção não verificada | M | Médio | Amarelo | Cabeçalhos presentes em produção, sem quebrar vídeo nem estatísticas | Proposto |
@@ -53,6 +53,6 @@ Não há nota geral do site neste ciclo: a rubrica de avaliação ainda não foi
 
 1. Confirmar os dados da seção 4 (A-04). Destrava B-03, C-05 e parte de A-05.
 2. Decidir sobre o PR nº 5 (A-01). Resolve A-02 e parte de A-03.
-3. Revisar e, se aprovada, incorporar a branch `auditoria/fase-a-diagnostico` (B-06, B-08, B-09, B-10, C-03).
-4. Localizar o código-fonte (B-01) antes de qualquer mudança maior de interface.
-5. Primeira tela com dia, horário e endereço (A-03) e endereços por seção (B-02).
+3. Revisar e, se aprovada, incorporar a branch `auditoria/fase-a-diagnostico` (B-06, B-08, B-09, B-10, C-03) e depois a `auditoria/ciclo-2-links-e-dados` (B-02 e parte de B-04).
+4. Dizer onde está o código-fonte, ou decidir entre manter `public/` à mão e reconstruir o projeto (B-01), antes de qualquer mudança maior de interface.
+5. Primeira tela com dia, horário e endereço (A-03).
