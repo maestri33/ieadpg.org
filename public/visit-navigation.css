@@ -28,3 +28,9 @@
   .sw-topbar .sw-nav__item { padding-inline: 6px; }
   .sw-topbar .sw-topcta { padding-inline: 7px; }
 }
+
+/* Em telas estreitas a trilha de pontos fica sobre a margem direita do texto.
+   Reserva essa faixa para o texto não passar por baixo dos pontos. */
+@media (max-width: 860px) {
+  .sw-copy { right: 60px; }
+}
